@@ -183,6 +183,15 @@ resolves from the registry independently of any workload -- deleting the source 
 not break them, but rebuilding that image would need the source, so decide that
 before deleting `server.py`.
 
+> **Correction (2026-12-05).** The two paragraphs above were stale when written.
+> `server.py` and the `Dockerfile` that built the `actionq-server` image had already
+> been deleted on 2026-08-20 by #30 (`9dccf4e`, "tranches 1–3"), so there was no
+> source left to delete and the image can no longer be rebuilt from this repository;
+> the migration Jobs depend on the published image only. `runner_auth` was not
+> deleted and should not be: it is still imported by `application_core.py` and,
+> as the A12 section below explains, belongs to tranche 4 (extraction), not tranche 2.
+> The gate measurement and the orphan cleanup recorded above stand.
+
 ### Tranche 3 gate — satisfied, and enforced
 
 `actionq-dispatch.service` is `inactive` on this host, and
@@ -195,6 +204,10 @@ assert !(builtins.hasAttr "actionq-dispatch" devboxServices);
 so the unit cannot be reintroduced by configuration without the flake failing to
 evaluate. The gate is not merely "devbox stopped running it" — the service is
 architecturally excluded. Tranche 3 is unblocked.
+
+> **Correction (2026-12-05).** Tranche 3 was not waiting on this gate: #30 had
+> already deleted the daemon-only execution plane on 2026-08-20. This measurement
+> confirms, after the fact, that the deletion was safe; it did not unblock anything.
 
 ### What this does not license
 
