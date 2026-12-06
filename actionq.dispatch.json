@@ -116,7 +116,7 @@
       "Worker-eligible surface in this repository is therefore tests/ (excluding the authority tests listed above), docs/, verification/contexts/, and README.md. A packet that needs to change actionq/ is a coordinator packet by definition.",
       "Registered commands are the non-PostgreSQL subsets only. 'uv run --extra dev pytest tests' exits 4 in a fresh clone on a host without initdb/pg_ctl, because tests/conftest.py starts a hermetic PostgreSQL whenever the whole tests directory (or an integration/claim_authority/cross_authority path) is selected. A gate that cannot pass cold is not a gate, so no full-suite or integration command is registered; PostgreSQL verification stays with the coordinator.",
       "Registered commands assume a warm uv cache under the worker identity: the worker's network policy is 'disabled', so a cold uv resolve would fail. Prime the cache as the worker uid before the first dispatch.",
-      "Hybrid dispatch was retired on 2026-09-17. This disabled block preserves historical command metadata and grants no execution authority. Native harnesses own execution; do not invoke the retired dispatcher-once compatibility launcher."
+      "Hybrid dispatch was retired on 2026-09-17. This disabled block preserves historical command metadata and grants no execution authority. Native harnesses own execution; do not invoke actionctl or the retired dispatcher-once compatibility launcher from a worker packet."
     ]
   },
   "verification": {
