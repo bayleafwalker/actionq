@@ -63,17 +63,18 @@ The governing protocol description is `docs/protocols/action-lifecycle.md`. Reus
 - Do not expose database URLs, credentials, session secrets, runtime tokens, or
   queue payload secrets in fixtures, packets, logs, events, or documentation.
 
-## Hybrid dispatch
+## Execution and review boundaries
 
-Only `mechanical_bulk` packets are worker-eligible: low-risk implementation
-against frozen interfaces, a coordinator-owned oracle the worker cannot
-modify, and explicit registered gates that fail for each relevant incorrect
-behaviour. The entire `actionq/` authority package remains protected.
+Hybrid dispatch retired on 2026-09-17 (AgentOps S2 item 6). Do not create
+new hybrid packets, invoke the compatibility launcher, or use a saved worker
+route as execution authority. Native harnesses own execution and model choice.
+The disabled manifest block preserves historical command and path metadata
+until the separate manifest-retirement gate; it grants nothing.
 
-Test-oracle and parity-fixture construction, tests as the primary deliverable,
-cross-layer behavioural proof, lifecycle/claim/settlement semantics, and any
-worker or dispatcher authority change are coordinator-only. One rejected
-attempt returns to the coordinator.
+The entire `actionq/` authority package, protocol tests and parity fixtures
+remain protected review surfaces. Test-oracle construction, cross-layer proof,
+lifecycle/claim/settlement semantics and authority changes require the existing
+coordinator and independent verification boundaries.
 
 ## Verification
 

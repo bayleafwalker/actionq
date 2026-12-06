@@ -37,7 +37,7 @@
         "id": "actionq-agents",
         "path": "AGENTS.md",
         "kind": "AGENTS.md",
-        "digest": "0f5458f97b19f01f8dfef190ad2878bbeee86fed59b81a0b2fec9fd77564cd4e",
+        "digest": "605d5138072ca96bbd56a801c4342d8211e8e659dd03c9781f7157ce4870cd9a",
         "source_rev": "git:21770b487e273413e54c124bba34857c7f73acf3",
         "refs": [],
         "rules": [],
@@ -84,7 +84,7 @@
     }
   ],
   "hybrid": {
-    "enabled": true,
+    "enabled": false,
     "worker_routes": ["mechanical_bulk"],
     "commands": {
       "actionq.owner.tests": "uv run --extra dev pytest tests/test_unit.py tests/test_schema.py tests/test_action_resource_owner.py tests/test_completion_outbox.py -q",
@@ -116,7 +116,7 @@
       "Worker-eligible surface in this repository is therefore tests/ (excluding the authority tests listed above), docs/, verification/contexts/, and README.md. A packet that needs to change actionq/ is a coordinator packet by definition.",
       "Registered commands are the non-PostgreSQL subsets only. 'uv run --extra dev pytest tests' exits 4 in a fresh clone on a host without initdb/pg_ctl, because tests/conftest.py starts a hermetic PostgreSQL whenever the whole tests directory (or an integration/claim_authority/cross_authority path) is selected. A gate that cannot pass cold is not a gate, so no full-suite or integration command is registered; PostgreSQL verification stays with the coordinator.",
       "Registered commands assume a warm uv cache under the worker identity: the worker's network policy is 'disabled', so a cold uv resolve would fail. Prime the cache as the worker uid before the first dispatch.",
-      "ActionQ no longer packages a scope-iterate runner, daemon, harness adapter, or HTTP server. agentops hybrid dispatch remains an external controller and must not invoke actionctl or the retired dispatcher-once compatibility launcher from a worker packet."
+      "Hybrid dispatch was retired on 2026-09-17. This disabled block preserves historical command metadata and grants no execution authority. Native harnesses own execution; do not invoke the retired dispatcher-once compatibility launcher."
     ]
   },
   "verification": {

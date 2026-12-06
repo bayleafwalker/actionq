@@ -8,6 +8,14 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 
 
+def test_retired_hybrid_dispatch_is_not_enabled() -> None:
+    manifest = json.loads((ROOT / "actionq.dispatch.json").read_text(encoding="utf-8"))
+    assert manifest["hybrid"]["enabled"] is False
+    guidance = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    assert "Hybrid dispatch retired on 2026-09-17" in guidance
+    assert "Only `mechanical_bulk` packets are worker-eligible" not in guidance
+
+
 def test_registered_hybrid_test_commands_reference_existing_files() -> None:
     manifest = json.loads((ROOT / "actionq.dispatch.json").read_text(encoding="utf-8"))
 
